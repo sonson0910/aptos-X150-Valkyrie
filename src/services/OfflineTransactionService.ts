@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Transaction, TransactionStatus } from '../types/wallet';
 import { STORAGE_KEYS } from '../constants/index';
-import { CardanoWalletService } from './CardanoWalletService';
+import { AptosWalletService } from './AptosWalletService';
 import { NetworkService } from './NetworkService';
 import { ErrorHandler, ErrorType, ErrorSeverity } from './ErrorHandler';
 
@@ -12,7 +12,7 @@ import { ErrorHandler, ErrorType, ErrorSeverity } from './ErrorHandler';
 export class OfflineTransactionService {
     private static instance: OfflineTransactionService;
     private offlineQueue: Transaction[] = [];
-    private walletService: CardanoWalletService;
+    private walletService: AptosWalletService;
     private syncInterval?: NodeJS.Timeout;
     private ttlMonitorInterval?: NodeJS.Timeout;
     // Rebuild backoff/capacity control
@@ -24,7 +24,7 @@ export class OfflineTransactionService {
     private static readonly REBUILD_MAX_PER_WINDOW = 10;
 
     constructor() {
-        this.walletService = CardanoWalletService.getInstance();
+        this.walletService = AptosWalletService.getInstance();
     }
 
     static getInstance(): OfflineTransactionService {
@@ -414,8 +414,8 @@ export class OfflineTransactionService {
                 const expiring = this.offlineQueue.filter(tx => tx.status === TransactionStatus.OFFLINE_SIGNED || tx.status === TransactionStatus.QUEUED);
                 if (expiring.length === 0) return;
 
-                const apiModule = require('./CardanoAPIService');
-                const api = apiModule.CardanoAPIService.getInstance();
+                const apiModule = require('./AptosAPIService');
+                const api = apiModule.AptosAPIService.getInstance();
                 const latest = await api.getLatestBlock();
                 const currentSlot: number = latest?.slot || 0;
 

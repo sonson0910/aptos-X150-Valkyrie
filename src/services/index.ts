@@ -8,10 +8,10 @@ export { WalletDataService } from './WalletDataService';
 export { CertificatePinningService } from './CertificatePinningService';
 export { ConfigurationService } from './ConfigurationService';
 
-// Cardano Services
-export { CardanoAPIService } from './CardanoAPIService';
-// Legacy CardanoWalletService (wrapper)
-export { CardanoWalletService } from './CardanoWalletService';
+// Aptos Services
+export { AptosAPIService } from './AptosAPIService';
+export { AptosWalletService } from './AptosWalletService';
+export { AptosAddressResolverService } from './AptosAddressResolverService';
 
 // New modular wallet architecture
 export { default as WalletService } from './wallet/WalletService';
@@ -37,7 +37,7 @@ export type { MerchantDevice, TransferResult } from './bluetooth/BluetoothTransa
 export type { BLEDevice, BLEManager } from './bluetooth/BLEDeviceManager';
 export type { TransferSession, TransferFrame } from './bluetooth/BLEDataTransfer';
 
-export { AddressResolverService } from './AddressResolverService';
+// AddressResolverService is now AptosAddressResolverService (exported above)
 
 // Security Services
 export { BiometricService } from './BiometricService';

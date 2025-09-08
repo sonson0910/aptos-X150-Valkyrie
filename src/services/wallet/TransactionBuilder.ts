@@ -1,6 +1,6 @@
 import logger from '../../utils/Logger';
 import { MemoryUtils } from '../../utils/MemoryUtils';
-import { CardanoAPIService } from '../CardanoAPIService';
+import { AptosAPIService } from '../AptosAPIService';
 import { CARDANO_NETWORKS, WALLET_CONSTANTS, CARDANO_FEES } from '../../constants/index';
 import WalletKeyManager from './WalletKeyManager';
 
@@ -61,12 +61,12 @@ export interface TransactionResult {
 export class TransactionBuilder {
     private static instance: TransactionBuilder;
     private network: typeof CARDANO_NETWORKS.MAINNET | typeof CARDANO_NETWORKS.TESTNET;
-    private apiService: CardanoAPIService;
+    private apiService: AptosAPIService;
     private keyManager: WalletKeyManager;
 
     private constructor(networkType: 'mainnet' | 'testnet' = 'testnet') {
         this.network = networkType === 'mainnet' ? CARDANO_NETWORKS.MAINNET : CARDANO_NETWORKS.TESTNET;
-        this.apiService = CardanoAPIService.getInstance();
+        this.apiService = AptosAPIService.getInstance();
         this.keyManager = WalletKeyManager.getInstance(networkType);
     }
 

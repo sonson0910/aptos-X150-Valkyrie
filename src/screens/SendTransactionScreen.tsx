@@ -22,13 +22,13 @@ import * as Haptics from 'expo-haptics';
 import { RootStackParamList } from '../types/navigation';
 import { CYBERPUNK_COLORS } from '../constants/index';
 import { BiometricService } from '../services/BiometricService';
-import { CardanoAPIService } from '../services/CardanoAPIService';
-import { AddressResolverService } from '../services/AddressResolverService';
+import { AptosAPIService } from '../services/AptosAPIService';
+import { AptosAddressResolverService } from '../services/AptosAddressResolverService';
 import { FullScreenLoader } from '../components/index';
 import * as SecureStore from 'expo-secure-store';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Crypto from 'expo-crypto';
-import { CardanoWalletService } from '../services/CardanoWalletService';
+import { AptosWalletService } from '../services/AptosWalletService';
 import { WalletStateService } from '../services/WalletStateService';
 import TransactionPreviewModal from './TransactionPreviewModal';
 import NFCService from '../services/NFCService';
@@ -132,13 +132,13 @@ const SendTransactionScreen: React.FC<Props> = ({ navigation, route }) => {
         return { success: false, error: 'Please fill in all required fields' };
       }
 
-      // Resolve ADA Handle / mapping to bech32
-      const api = CardanoAPIService.getInstance();
+      // Resolve Aptos address / mapping
+      const api = AptosAPIService.getInstance();
       const network = api.getNetwork();
-      const resolved = await AddressResolverService.getInstance().resolve(recipientAddress, { network });
-      const resolvedAddress = resolved.address.startsWith('addr1') ? resolved.address : recipientAddress;
-      if (!resolvedAddress.startsWith('addr1')) {
-        return { success: false, error: 'Invalid Cardano address or handle' };
+      const resolved = await AptosAddressResolverService.getInstance().resolve(recipientAddress, { network });
+      const resolvedAddress = resolved.address.startsWith('0x') ? resolved.address : recipientAddress;
+      if (!resolvedAddress.startsWith('0x')) {
+        return { success: false, error: 'Invalid Aptos address or handle' };
       }
       setResolvedAddressInfo(resolved);
 
@@ -148,16 +148,16 @@ const SendTransactionScreen: React.FC<Props> = ({ navigation, route }) => {
         return { success: false, error: 'Invalid amount' };
       }
 
-      // Implement actual Cardano transaction
+      // Implement actual Aptos transaction
       try {
         const fromAddress = await getCurrentWalletAddress();
-        const wallet = CardanoWalletService.getInstance('testnet');
-        const amountLovelace = CardanoAPIService.adaToLovelace(amount);
+        const wallet = AptosWalletService.getInstance('testnet');
+        const amountOctas = AptosAPIService.aptToOctas(amount);
         const tx = await wallet.buildTransaction(
           fromAddress,
           resolvedAddress,
-          amountLovelace,
-          { note, utxoPolicy, ...(selectedUtxos.length ? { selectedUtxos } : {}) }
+          amountOctas,
+          { note }
         );
         setPreviewTx(tx);
         setPreviewVisible(true);
@@ -166,7 +166,7 @@ const SendTransactionScreen: React.FC<Props> = ({ navigation, route }) => {
         await storeTransactionInHistory({ senderAddress: fromAddress, recipientAddress: resolvedAddress, amount, fee: tx.fee, note }, txHash);
         return { success: true, txHash };
       } catch (txError) {
-        console.error('Cardano transaction failed:', txError);
+        console.error('Aptos transaction failed:', txError);
         const errorMessage = txError instanceof Error ? txError.message : 'Unknown error';
         return { success: false, error: 'Transaction processing failed: ' + errorMessage };
       }

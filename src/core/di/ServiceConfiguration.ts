@@ -7,7 +7,7 @@ import logger from '../../utils/Logger';
 import { ErrorHandler } from '../../services/ErrorHandler';
 import EnhancedErrorHandler from '../errors/EnhancedErrorHandler';
 import { NetworkService } from '../../services/NetworkService';
-import { CardanoAPIService } from '../../services/CardanoAPIService';
+import { AptosAPIService } from '../../services/AptosAPIService';
 import { ConfigurationService } from '../../services/ConfigurationService';
 import { environment } from '../../config/Environment';
 import { EventBus } from '../../services/EventBus';
@@ -17,7 +17,7 @@ import { CertificatePinningService } from '../../services/CertificatePinningServ
 import { OfflineTransactionService } from '../../services/OfflineTransactionService';
 
 // Wallet Services
-import { CardanoWalletService } from '../../services/CardanoWalletService';
+import { AptosWalletService } from '../../services/AptosWalletService';
 import WalletService from '../../services/wallet/WalletService';
 import WalletKeyManager from '../../services/wallet/WalletKeyManager';
 import TransactionBuilder from '../../services/wallet/TransactionBuilder';
@@ -49,7 +49,7 @@ import { NFCService } from '../../services/NFCService';
 import { MultiSignatureService } from '../../services/MultiSignatureService';
 import { NFTManagementService } from '../../services/NFTManagementService';
 import { DeFiStakingService } from '../../services/DeFiStakingService';
-import { AddressResolverService } from '../../services/AddressResolverService';
+import { AptosAddressResolverService } from '../../services/AptosAddressResolverService';
 import { GuardianRecoveryService } from '../../services/GuardianRecoveryService';
 
 // Utilities
@@ -169,10 +169,10 @@ export class ServiceConfiguration {
             () => CertificatePinningService.getInstance()
         );
 
-        // Cardano API Service (singleton, depends on Network Service)
+        // Aptos API Service (singleton, depends on Network Service)
         container.registerSingleton(
-            SERVICE_TOKENS.CARDANO_API_SERVICE,
-            () => CardanoAPIService.getInstance(),
+            SERVICE_TOKENS.APTOS_API_SERVICE,
+            () => AptosAPIService.getInstance(),
             [SERVICE_TOKENS.NETWORK_SERVICE]
         );
 
@@ -254,14 +254,14 @@ export class ServiceConfiguration {
         container.registerSingleton(
             SERVICE_TOKENS.TRANSACTION_BUILDER,
             (c) => TransactionBuilder.getInstance('testnet'),
-            [SERVICE_TOKENS.CARDANO_API_SERVICE, SERVICE_TOKENS.WALLET_KEY_MANAGER]
+            [SERVICE_TOKENS.APTOS_API_SERVICE, SERVICE_TOKENS.WALLET_KEY_MANAGER]
         );
 
         // Account Manager (singleton)
         container.registerSingleton(
             SERVICE_TOKENS.ACCOUNT_MANAGER,
             (c) => AccountManager.getInstance('testnet'),
-            [SERVICE_TOKENS.CARDANO_API_SERVICE, SERVICE_TOKENS.WALLET_KEY_MANAGER]
+            [SERVICE_TOKENS.APTOS_API_SERVICE, SERVICE_TOKENS.WALLET_KEY_MANAGER]
         );
 
         // Wallet Service (main facade, singleton)
@@ -275,10 +275,10 @@ export class ServiceConfiguration {
             ]
         );
 
-        // Legacy Cardano Wallet Service (wrapper, singleton)
+        // Aptos Wallet Service (singleton)
         container.registerSingleton(
-            SERVICE_TOKENS.CARDANO_WALLET_SERVICE,
-            (c) => CardanoWalletService.getInstance('testnet'),
+            SERVICE_TOKENS.APTOS_WALLET_SERVICE,
+            (c) => AptosWalletService.getInstance('testnet'),
             [SERVICE_TOKENS.WALLET_SERVICE]
         );
 
@@ -347,7 +347,7 @@ export class ServiceConfiguration {
             () => PortfolioCalculationService.getInstance(),
             [
                 SERVICE_TOKENS.ASSET_PRICE_SERVICE,
-                SERVICE_TOKENS.CARDANO_API_SERVICE,
+                SERVICE_TOKENS.APTOS_API_SERVICE,
                 SERVICE_TOKENS.NFT_MANAGEMENT_SERVICE,
                 SERVICE_TOKENS.DEFI_STAKING_SERVICE
             ]
@@ -359,7 +359,7 @@ export class ServiceConfiguration {
             () => AnalyticsEngineService.getInstance(),
             [
                 SERVICE_TOKENS.ASSET_PRICE_SERVICE,
-                SERVICE_TOKENS.CARDANO_API_SERVICE,
+                SERVICE_TOKENS.APTOS_API_SERVICE,
                 SERVICE_TOKENS.NFT_MANAGEMENT_SERVICE,
                 SERVICE_TOKENS.DEFI_STAKING_SERVICE
             ]
@@ -394,35 +394,35 @@ export class ServiceConfiguration {
         container.registerSingleton(
             SERVICE_TOKENS.NFT_MANAGEMENT_SERVICE,
             () => NFTManagementService.getInstance(),
-            [SERVICE_TOKENS.CARDANO_API_SERVICE]
+            [SERVICE_TOKENS.APTOS_API_SERVICE]
         );
 
         // DeFi Staking Service (singleton) - register early as it's a dependency
         container.registerSingleton(
             SERVICE_TOKENS.DEFI_STAKING_SERVICE,
             () => DeFiStakingService.getInstance(),
-            [SERVICE_TOKENS.CARDANO_API_SERVICE]
+            [SERVICE_TOKENS.APTOS_API_SERVICE]
         );
 
         // Multi-signature Service (singleton)
         container.registerSingleton(
             SERVICE_TOKENS.MULTI_SIGNATURE_SERVICE,
             () => MultiSignatureService.getInstance(),
-            [SERVICE_TOKENS.CARDANO_API_SERVICE]
+            [SERVICE_TOKENS.APTOS_API_SERVICE]
         );
 
-        // Address Resolver Service (singleton)
+        // Aptos Address Resolver Service (singleton)
         container.registerSingleton(
-            SERVICE_TOKENS.ADDRESS_RESOLVER_SERVICE,
-            () => AddressResolverService.getInstance(),
-            [SERVICE_TOKENS.CARDANO_API_SERVICE]
+            SERVICE_TOKENS.APTOS_ADDRESS_RESOLVER_SERVICE,
+            () => AptosAddressResolverService.getInstance(),
+            [SERVICE_TOKENS.APTOS_API_SERVICE]
         );
 
         // Guardian Recovery Service (singleton)
         container.registerSingleton(
             SERVICE_TOKENS.GUARDIAN_RECOVERY_SERVICE,
             () => GuardianRecoveryService.getInstance(),
-            [SERVICE_TOKENS.CARDANO_API_SERVICE]
+            [SERVICE_TOKENS.APTOS_API_SERVICE]
         );
 
         logger.debug('Advanced services configured', 'ServiceConfiguration.configureAdvancedServices');
@@ -456,7 +456,7 @@ export class ServiceConfiguration {
             // Core essentials
             container.registerSingleton(SERVICE_TOKENS.ERROR_HANDLER, () => ErrorHandler.getInstance());
             container.registerSingleton(SERVICE_TOKENS.NETWORK_SERVICE, () => NetworkService.getInstance());
-            container.registerSingleton(SERVICE_TOKENS.CARDANO_API_SERVICE, () => CardanoAPIService.getInstance());
+            container.registerSingleton(SERVICE_TOKENS.APTOS_API_SERVICE, () => AptosAPIService.getInstance());
 
             // Basic wallet services
             container.registerSingleton(SERVICE_TOKENS.WALLET_KEY_MANAGER, () => WalletKeyManager.getInstance('testnet'));

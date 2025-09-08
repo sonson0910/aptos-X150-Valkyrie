@@ -9,7 +9,7 @@
  * - Performance optimization through caching
  */
 
-import { CardanoAPIService } from '../../services/CardanoAPIService';
+import { AptosAPIService } from '../../services/AptosAPIService';
 import { ApiResponseCacheService } from '../../services/cache/ApiResponseCache';
 import { WalletDataCacheService } from '../../services/cache/WalletDataCache';
 import { PortfolioDataCacheService } from '../../services/cache/PortfolioDataCache';

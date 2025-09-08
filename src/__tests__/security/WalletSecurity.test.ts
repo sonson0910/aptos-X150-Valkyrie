@@ -5,7 +5,7 @@
 
 import WalletKeyManager from '../../services/wallet/WalletKeyManager';
 import TransactionBuilder from '../../services/wallet/TransactionBuilder';
-import { CardanoAPIService } from '../../services/CardanoAPIService';
+import { AptosAPIService } from '../../services/AptosAPIService';
 import { MemoryUtils } from '../../utils/MemoryUtils';
 
 describe('Wallet Security Tests', () => {

@@ -10,7 +10,7 @@
  * - User experience during failures
  */
 
-import { CardanoAPIService } from '../../services/CardanoAPIService';
+import { AptosAPIService } from '../../services/AptosAPIService';
 import { WalletService } from '../../services/wallet/WalletService';
 import WalletKeyManager from '../../services/wallet/WalletKeyManager';
 import TransactionBuilder from '../../services/wallet/TransactionBuilder';

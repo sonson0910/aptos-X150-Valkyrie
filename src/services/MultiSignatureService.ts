@@ -1,4 +1,4 @@
-import { CardanoAPIService } from './CardanoAPIService';
+import { AptosAPIService } from './AptosAPIService';
 import { MnemonicEncryptionService } from './MnemonicEncryptionService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CARDANO_FEES } from '../constants/index';
@@ -54,10 +54,10 @@ export interface MultiSigSignature {
  */
 export class MultiSignatureService {
     private static instance: MultiSignatureService;
-    private cardanoAPI: CardanoAPIService;
+    private aptosAPI: AptosAPIService;
 
     constructor() {
-        this.cardanoAPI = CardanoAPIService.getInstance();
+        this.aptosAPI = AptosAPIService.getInstance();
     }
 
     static getInstance(): MultiSignatureService {

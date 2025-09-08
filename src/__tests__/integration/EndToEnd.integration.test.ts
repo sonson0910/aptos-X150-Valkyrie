@@ -14,7 +14,7 @@
 import { WalletService } from '../../services/wallet/WalletService';
 import WalletKeyManager from '../../services/wallet/WalletKeyManager';
 import TransactionBuilder from '../../services/wallet/TransactionBuilder';
-import { CardanoAPIService } from '../../services/CardanoAPIService';
+import { AptosAPIService } from '../../services/AptosAPIService';
 import { PortfolioService } from '../../services/portfolio/PortfolioService';
 import { MnemonicTransformService } from '../../services/MnemonicTransformService';
 import { BiometricService } from '../../services/BiometricService';

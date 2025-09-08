@@ -7,7 +7,7 @@ import * as Haptics from 'expo-haptics';
 
 import { RootStackParamList } from '../types/navigation';
 import { CYBERPUNK_COLORS } from '../constants/index';
-import { CardanoWalletService } from '../services/CardanoWalletService';
+import { AptosWalletService } from '../services/AptosWalletService';
 import { Container } from '../components/ui/Container';
 import { Card } from '../components/ui/Card';
 import { AppButton } from '../components/ui/AppButton';
@@ -24,7 +24,7 @@ const { width } = Dimensions.get('window');
 const qrSize = Math.min(width * 0.6, 250);
 
 const ReceiveScreen: React.FC<Props> = ({ navigation }) => {
-  const [walletAddress] = useState('addr1qx2fxv2umyhttkxyxp8x0dlpdt3k6cwng5pxj3jhsydzer3n0d3vllmyqwsx5wktcd8cc3sq835lu7drv2xwl2wywfgs');
+  const [walletAddress] = useState('0x1dcc703de0e24815dfc6d406ed88d30e5bfdf3e05a5bc3cd6040c718fd1d8e5');
   const [requestAmount, setRequestAmount] = useState('');
   const [requestMessage, setRequestMessage] = useState('');
   const [qrValue, setQrValue] = useState('');
@@ -39,7 +39,7 @@ const ReceiveScreen: React.FC<Props> = ({ navigation }) => {
     const message = (requestMessage || '').trim();
     if (amount || message) {
       // Generate payment request QR
-      const qrData = CardanoWalletService.generatePaymentQR(
+      const qrData = AptosWalletService.generatePaymentQR(
         walletAddress,
         amount,
         message

@@ -27,7 +27,7 @@ import {
   TransactionSkeleton 
 } from '../components/index';
 import { WalletDataService, TransactionData } from '../services/WalletDataService';
-import { CardanoAPIService } from '../services/CardanoAPIService';
+import { AptosAPIService } from '../services/AptosAPIService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { WalletStateService } from '../services/WalletStateService';
 
@@ -62,7 +62,7 @@ const WalletHomeScreen: React.FC<Props> = ({ navigation }) => {
       const storedAddress = await AsyncStorage.getItem('current_wallet_address');
       if (storedAddress) return storedAddress;
     } catch {}
-    return 'addr1qx2fxv2umyhttkxyxp8x0dlpdt3k6cwng5pxj3jhsydzer';
+    return '0x1d8722ea96a35469a7e3563aa18147ae96e444e47fa8193a46945d419c0ad2c7';
   };
 
   // Memory-safe async effect

@@ -1,4 +1,4 @@
-import { CardanoAPIService } from './CardanoAPIService';
+import { AptosAPIService } from './AptosAPIService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import logger from '../utils/Logger';
 import { CARDANO_FEES, NFT_CONSTANTS } from '../constants/index';
@@ -78,10 +78,10 @@ export interface NFTTransaction {
  */
 export class NFTManagementService {
     private static instance: NFTManagementService;
-    private cardanoAPI: CardanoAPIService;
+    private aptosAPI: AptosAPIService;
 
     constructor() {
-        this.cardanoAPI = CardanoAPIService.getInstance();
+        this.aptosAPI = AptosAPIService.getInstance();
     }
 
     static getInstance(): NFTManagementService {

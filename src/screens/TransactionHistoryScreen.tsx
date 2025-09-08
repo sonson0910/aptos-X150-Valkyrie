@@ -15,7 +15,7 @@ import { AppText } from '../components/ui/AppText';
 import { AppButton } from '../components/ui/AppButton';
 import { tokens } from '../theme/tokens';
 import { Transaction, TransactionStatus } from '../types/wallet';
-import { CardanoAPIService } from '../services/CardanoAPIService';
+import { AptosAPIService } from '../services/AptosAPIService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Alert, Linking } from 'react-native';
 import { 
@@ -69,7 +69,7 @@ const TransactionHistoryScreen: React.FC<Props> = ({ navigation }) => {
       setIsLoading(true);
       
       // Load real testnet transactions
-      const api = CardanoAPIService.getInstance();
+      const api = AptosAPIService.getInstance();
       api.setNetwork('testnet');
       const addr = 'addr_test1q...'; // Optionally pull from wallet state; kept blank-safe
       const list: any[] = await api.getAddressTransactions(addr, 50).catch(() => []);
@@ -164,10 +164,10 @@ const TransactionHistoryScreen: React.FC<Props> = ({ navigation }) => {
         return storedNetwork;
       }
       
-      // Get network from Cardano API service
+      // Get network from Aptos API service
       try {
-        const cardanoAPI = CardanoAPIService.getInstance();
-        const network = cardanoAPI.getNetwork();
+        const aptosAPI = AptosAPIService.getInstance();
+        const network = aptosAPI.getNetwork();
         return network;
       } catch (apiError) {
         console.warn('Failed to get network from API, defaulting to testnet:', apiError);

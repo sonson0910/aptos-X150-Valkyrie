@@ -13,7 +13,7 @@
 import WalletKeyManager from '../../services/wallet/WalletKeyManager';
 import TransactionBuilder from '../../services/wallet/TransactionBuilder';
 import { AccountManager } from '../../services/wallet/AccountManager';
-import { CardanoAPIService } from '../../services/CardanoAPIService';
+import { AptosAPIService } from '../../services/AptosAPIService';
 import { WalletService } from '../../services/wallet/WalletService';
 
 describe('Transaction Flow Integration', () => {

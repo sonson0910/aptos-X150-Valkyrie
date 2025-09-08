@@ -16,7 +16,7 @@ export const CORE_TOKENS = {
     
     // Network & API
     NETWORK_SERVICE: 'NetworkService',
-    CARDANO_API_SERVICE: 'CardanoAPIService',
+    APTOS_API_SERVICE: 'AptosAPIService',
     
     // Configuration
     CONFIGURATION_SERVICE: 'ConfigurationService',
@@ -43,8 +43,8 @@ export const CORE_TOKENS = {
 // =============================================================================
 
 export const WALLET_TOKENS = {
-    // Legacy Services (Wrappers)
-    CARDANO_WALLET_SERVICE: 'CardanoWalletService',
+    // Aptos Services
+    APTOS_WALLET_SERVICE: 'AptosWalletService',
     
     // New Modular Architecture
     WALLET_SERVICE: 'WalletService',
@@ -126,7 +126,7 @@ export const ADVANCED_TOKENS = {
     DEFI_STAKING_SERVICE: 'DeFiStakingService',
     
     // Address Resolution
-    ADDRESS_RESOLVER_SERVICE: 'AddressResolverService'
+    APTOS_ADDRESS_RESOLVER_SERVICE: 'AptosAddressResolverService'
 } as const;
 
 // =============================================================================
@@ -252,7 +252,7 @@ export function getAllTokenMetadata(): ServiceTokenMetadata[] {
             token,
             group: 'WALLET',
             description: getTokenDescription(token),
-            isLegacy: token === WALLET_TOKENS.CARDANO_WALLET_SERVICE
+            isLegacy: false
         });
     });
 
@@ -317,7 +317,7 @@ function getTokenDescription(token: string): string {
         // Core
         [CORE_TOKENS.ERROR_HANDLER]: 'Global error handling and logging',
         [CORE_TOKENS.NETWORK_SERVICE]: 'Network connectivity and request management',
-        [CORE_TOKENS.CARDANO_API_SERVICE]: 'Cardano blockchain API integration',
+        [CORE_TOKENS.APTOS_API_SERVICE]: 'Aptos blockchain API integration',
         [CORE_TOKENS.CONFIGURATION_SERVICE]: 'Application configuration management',
         [CORE_TOKENS.ENVIRONMENT]: 'Environment variables and settings',
         [CORE_TOKENS.EVENT_BUS]: 'Event-driven communication system',
@@ -327,7 +327,7 @@ function getTokenDescription(token: string): string {
         [CORE_TOKENS.OFFLINE_TRANSACTION_SERVICE]: 'Offline transaction management',
 
         // Wallet
-        [WALLET_TOKENS.CARDANO_WALLET_SERVICE]: 'Legacy wallet service (wrapper)',
+        [WALLET_TOKENS.APTOS_WALLET_SERVICE]: 'Aptos wallet service',
         [WALLET_TOKENS.WALLET_SERVICE]: 'Main wallet orchestration service',
         [WALLET_TOKENS.WALLET_KEY_MANAGER]: 'Key derivation and address management',
         [WALLET_TOKENS.TRANSACTION_BUILDER]: 'Transaction construction and signing',
@@ -363,7 +363,7 @@ function getTokenDescription(token: string): string {
         [ADVANCED_TOKENS.MULTI_SIGNATURE_SERVICE]: 'Multi-signature transaction support',
         [ADVANCED_TOKENS.NFT_MANAGEMENT_SERVICE]: 'NFT collection and management',
         [ADVANCED_TOKENS.DEFI_STAKING_SERVICE]: 'DeFi and staking operations',
-        [ADVANCED_TOKENS.ADDRESS_RESOLVER_SERVICE]: 'Address resolution and validation',
+        [ADVANCED_TOKENS.APTOS_ADDRESS_RESOLVER_SERVICE]: 'Aptos address resolution and validation',
 
         // Utility
         [UTILITY_TOKENS.LOGGER]: 'Centralized logging service',

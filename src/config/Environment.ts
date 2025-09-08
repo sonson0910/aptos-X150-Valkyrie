@@ -12,6 +12,8 @@ export interface EnvironmentConfig {
   // API Configuration
   BLOCKFROST_API_KEY?: string;
   BLOCKFROST_BASE_URL: string;
+  APTOS_API_KEY?: string;
+  APTOS_RPC_URL: string;
   COINGECKO_API_KEY?: string;
   
   // Security
@@ -73,6 +75,8 @@ class Environment {
       // API Configuration  
       BLOCKFROST_API_KEY: env.EXPO_PUBLIC_BLOCKFROST_API_KEY,
       BLOCKFROST_BASE_URL: env.EXPO_PUBLIC_BLOCKFROST_BASE_URL || 'https://cardano-testnet.blockfrost.io/api/v0',
+      APTOS_API_KEY: env.EXPO_PUBLIC_APTOS_API_KEY,
+      APTOS_RPC_URL: env.EXPO_PUBLIC_APTOS_RPC_URL || 'https://fullnode.testnet.aptoslabs.com',
       COINGECKO_API_KEY: env.EXPO_PUBLIC_COINGECKO_API_KEY,
 
       // Security
@@ -86,8 +90,8 @@ class Environment {
       SALT_SIZE: parseInt(env.EXPO_PUBLIC_SALT_SIZE || '128'),
 
       // Biometric & Quick Pay
-      DEFAULT_QUICK_PAY_LIMIT: env.EXPO_PUBLIC_DEFAULT_QUICK_PAY_LIMIT || '10000000', // 10 ADA
-      DEFAULT_DAILY_CAP: env.EXPO_PUBLIC_DEFAULT_DAILY_CAP || '50000000', // 50 ADA  
+      DEFAULT_QUICK_PAY_LIMIT: env.EXPO_PUBLIC_DEFAULT_QUICK_PAY_LIMIT || '1000000000', // 10 APT (in octas)
+      DEFAULT_DAILY_CAP: env.EXPO_PUBLIC_DEFAULT_DAILY_CAP || '5000000000', // 50 APT (in octas)  
       BIOMETRIC_TIMEOUT: parseInt(env.EXPO_PUBLIC_BIOMETRIC_TIMEOUT || '30000'), // 30s
       IDLE_TIMEOUT: parseInt(env.EXPO_PUBLIC_IDLE_TIMEOUT || '120000'), // 2 min
 

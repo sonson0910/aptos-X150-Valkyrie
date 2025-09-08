@@ -3,7 +3,7 @@ import { NetworkService } from './NetworkService';
 import { ErrorHandler, ErrorType, ErrorSeverity } from './ErrorHandler';
 import { performanceMonitor } from './PerformanceMonitor';
 import { ConfigurationService } from './ConfigurationService';
-import { CardanoAPIService } from './CardanoAPIService';
+import { AptosAPIService } from './AptosAPIService';
 
 export interface WalletData {
     balance: string;
@@ -30,7 +30,7 @@ export interface TransactionData {
 export class WalletDataService {
     private static instance: WalletDataService;
     private walletService: CardanoWalletService;
-    private cardanoAPIService: CardanoAPIService;
+    private aptosAPIService: AptosAPIService;
     private networkService: NetworkService;
     private errorHandler: ErrorHandler;
     private configService: ConfigurationService;
@@ -46,7 +46,7 @@ export class WalletDataService {
 
     constructor() {
         this.walletService = CardanoWalletService.getInstance();
-        this.cardanoAPIService = CardanoAPIService.getInstance();
+        this.aptosAPIService = AptosAPIService.getInstance();
         this.networkService = NetworkService.getInstance();
         this.errorHandler = ErrorHandler.getInstance();
         this.configService = ConfigurationService.getInstance();

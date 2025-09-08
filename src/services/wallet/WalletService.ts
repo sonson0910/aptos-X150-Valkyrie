@@ -334,5 +334,5 @@ export class WalletService {
 export default WalletService;
 
 // Export the old class name for backward compatibility
-export { WalletService as CardanoWalletService };
+export { WalletService as AptosWalletService };
 

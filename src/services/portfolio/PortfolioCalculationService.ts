@@ -1,6 +1,6 @@
 import logger from '../../utils/Logger';
 import AssetPriceService from './AssetPriceService';
-import { CardanoAPIService } from '../CardanoAPIService';
+import { AptosAPIService } from '../AptosAPIService';
 import { NFTManagementService } from '../NFTManagementService';
 import { DeFiStakingService } from '../DeFiStakingService';
 
@@ -62,13 +62,13 @@ export interface AssetAllocation {
 export class PortfolioCalculationService {
     private static instance: PortfolioCalculationService;
     private priceService: AssetPriceService;
-    private cardanoAPI: CardanoAPIService;
+    private aptosAPI: AptosAPIService;
     private nftService: NFTManagementService;
     private stakingService: DeFiStakingService;
 
     private constructor() {
         this.priceService = AssetPriceService.getInstance();
-        this.cardanoAPI = CardanoAPIService.getInstance();
+        this.aptosAPI = AptosAPIService.getInstance();
         this.nftService = NFTManagementService.getInstance();
         this.stakingService = DeFiStakingService.getInstance();
     }

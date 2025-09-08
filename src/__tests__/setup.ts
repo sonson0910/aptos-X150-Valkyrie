@@ -1169,77 +1169,89 @@ jest.mock('../services/cache/WalletDataCache', () => ({
     }
 }));
 
-// Mock CardanoAPIService with proper UTXO and API data
-jest.mock('../services/CardanoAPIService', () => ({
-    CardanoAPIService: {
+// Mock AptosAPIService with proper API data
+jest.mock('../services/AptosAPIService', () => ({
+    AptosAPIService: {
         getInstance: jest.fn(() => ({
-            getAddressUTXOs: jest.fn(async (address) => [
-                {
-                    tx_hash: 'mock_utxo_tx_1',
-                    tx_index: 0,
-                    output_index: 0,
-                    address: address,
-                    amount: [{ unit: 'lovelace', quantity: '5000000' }],
-                    block: 'mock_block_1',
-                },
-                {
-                    tx_hash: 'mock_utxo_tx_2', 
-                    tx_index: 1,
-                    output_index: 0,
-                    address: address,
-                    amount: [{ unit: 'lovelace', quantity: '3000000' }],
-                    block: 'mock_block_2',
-                }
-            ]),
-            getAddressInfo: jest.fn(async (address) => ({
+            getAccountBalance: jest.fn(async (address) => '1000000000'),
+            getAccountInfo: jest.fn(async (address) => ({
                 address,
-                amount: [{ unit: 'lovelace', quantity: '8000000' }],
-                stake_address: 'stake1u_test',
-                type: 'shelley',
-                script: false
+                balance: '1000000000',
+                sequence_number: '0',
+                authentication_key: address
             })),
             get: jest.fn(async (endpoint) => {
                 // Simulate API response with proper structure
-                if (endpoint.includes('/addresses/')) {
-                    const address = endpoint.split('/addresses/')[1];
+                if (endpoint.includes('/accounts/')) {
+                    const address = endpoint.split('/accounts/')[1];
                     return {
                         address,
-                        amount: [{ unit: 'lovelace', quantity: '8000000' }],
-                        stake_address: 'stake1u_test',
-                        type: 'shelley',
-                        script: false
+                        balance: '1000000000',
+                        sequence_number: '0',
+                        authentication_key: address
                     };
                 }
                 return {};
             }),
             getTransaction: jest.fn(async (txHash) => ({
                 hash: txHash,
-                block: 'mock_block',
-                slot: 12345,
-                index: 0,
-                output_amount: [{ unit: 'lovelace', quantity: '2000000' }],
-                fees: '200000',
-                deposit: '0',
-                size: 256,
-                invalid_before: null,
-                invalid_hereafter: null,
+                block_height: '12345',
+                sequence_number: '0',
+                version: '1',
+                gas_used: '200000',
+                gas_unit_price: '100',
+                success: true,
+                sender: '0x1d8722ea96a35469a7e3563aa18147ae96e444e47fa8193a46945d419c0ad2c7'
             })),
             submitTransaction: jest.fn(async (txHex) => ({
                 data: { hash: 'submitted_tx_hash_123' },
                 status: 200
             })),
-            getTransactionUTXOs: jest.fn(async (txHash) => ({
-                hash: txHash,
-                inputs: [],
-                outputs: [
-                    {
-                        address: 'addr1test_recipient',
-                        amount: [{ unit: 'lovelace', quantity: '2000000' }],
-                        output_index: 0
-                    }
-                ]
-            }))
-        }))
+            getNetworkStatus: jest.fn(async () => ({
+                chain_id: 2,
+                epoch: 100,
+                ledger_version: '1.0.0'
+            })),
+            // Add missing methods
+            getNetwork: jest.fn(() => ({ name: 'testnet', chainId: 2, rpcUrl: 'https://fullnode.testnet.aptoslabs.com' })),
+            setNetwork: jest.fn(),
+            getLatestBlock: jest.fn(async () => ({ 
+                height: 1000, 
+                hash: '0x1234567890abcdef',
+                epoch: 10,
+                confirmations: 1
+            })),
+            validateAddress: jest.fn(async (address) => ({
+                is_valid: address.startsWith('0x') && address.length === 66,
+                address
+            })),
+            getAccountTransactions: jest.fn(async (address, limit) => [
+                {
+                    hash: '0x1234567890abcdef',
+                    block_height: '1000',
+                    sequence_number: '0',
+                    version: '1',
+                    gas_used: '200000',
+                    gas_unit_price: '100',
+                    success: true,
+                    sender: '0x1d8722ea96a35469a7e3563aa18147ae96e444e47fa8193a46945d419c0ad2c7',
+                    recipient: '0x2d8722ea96a35469a7e3563aa18147ae96e444e47fa8193a46945d419c0ad2c8',
+                    amount: '100000000'
+                }
+            ]),
+            estimateTransactionFee: jest.fn(async (from, to, amount) => '100000'),
+            cleanup: jest.fn()
+        })),
+        // Static methods
+        aptToOctas: jest.fn((apt) => (parseFloat(apt) * 100000000).toString()),
+        octasToApt: jest.fn((octas) => (parseInt(octas) / 100000000).toFixed(8)),
+        formatAmount: jest.fn((amount, withUnit = true) => {
+            const apt = (parseInt(amount) / 100000000).toString();
+            return withUnit ? `${apt} APT` : apt;
+        }),
+        isValidAddressFormat: jest.fn((address) => 
+            address.startsWith('0x') && address.length === 66 && /^[0-9a-fA-F]+$/.test(address.slice(2))
+        )
     }
 }));
 

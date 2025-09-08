@@ -23,7 +23,7 @@ import * as SecureStore from 'expo-secure-store';
 
 import { RootStackParamList } from '../types/navigation';
 import { CYBERPUNK_COLORS, STORAGE_KEYS } from '../constants/index';
-import { CardanoWalletService } from '../services/CardanoWalletService';
+import { AptosWalletService } from '../services/AptosWalletService';
 import { MnemonicEncryptionService } from '../services/MnemonicEncryptionService';
 import MnemonicTransformService from '../services/MnemonicTransformService';
 import { BiometricService } from '../services/BiometricService';
@@ -76,7 +76,7 @@ const SetupWalletScreen: React.FC<Props> = ({ navigation }) => {
   const generateNewMnemonic = () => {
     console.log('Generating original mnemonic...');
     // Generate a real 24-word mnemonic
-    const mnemonic = CardanoWalletService.generateMnemonic(256);
+    const mnemonic = AptosWalletService.generateMnemonic(256);
     setOriginalMnemonic(mnemonic);
     console.log('Original mnemonic set');
   };
@@ -174,11 +174,11 @@ const SetupWalletScreen: React.FC<Props> = ({ navigation }) => {
       
       // Initialize wallet service từ mnemonic gốc (chỉ trong bộ nhớ)
       try {
-        const walletService = CardanoWalletService.getInstance('testnet');
+        const walletService = AptosWalletService.getInstance('testnet');
         const ok = await walletService.initializeFromMnemonic(originalMnemonic);
-        if (!ok) throw new Error('CSL unavailable');
+        if (!ok) throw new Error('Aptos SDK unavailable');
       } catch (e) {
-        console.warn('CSL not available in Expo Go, will finalize setup without key derivation');
+        console.warn('Aptos SDK not available in Expo Go, will finalize setup without key derivation');
         await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
         setStep(3);
         return;

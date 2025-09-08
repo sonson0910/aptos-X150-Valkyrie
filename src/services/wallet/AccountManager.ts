@@ -1,5 +1,5 @@
 import logger from '../../utils/Logger';
-import { CardanoAPIService } from '../CardanoAPIService';
+import { AptosAPIService } from '../AptosAPIService';
 import { CARDANO_NETWORKS } from '../../constants/index';
 import { WalletAccount, Transaction, TransactionStatus } from '../../types/wallet';
 import WalletKeyManager from './WalletKeyManager';
@@ -24,13 +24,13 @@ interface ExtendedWalletAccount extends WalletAccount {
 export class AccountManager {
     private static instance: AccountManager;
     private network: typeof CARDANO_NETWORKS.MAINNET | typeof CARDANO_NETWORKS.TESTNET;
-    private apiService: CardanoAPIService;
+    private apiService: AptosAPIService;
     private keyManager: WalletKeyManager;
     private accounts: Map<number, ExtendedWalletAccount> = new Map();
 
     private constructor(networkType: 'mainnet' | 'testnet' = 'testnet') {
         this.network = networkType === 'mainnet' ? CARDANO_NETWORKS.MAINNET : CARDANO_NETWORKS.TESTNET;
-        this.apiService = CardanoAPIService.getInstance();
+        this.apiService = AptosAPIService.getInstance();
         this.keyManager = WalletKeyManager.getInstance(networkType);
     }
 
